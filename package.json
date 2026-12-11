@@ -1,0 +1,14 @@
+{
+  "name": "ahh-ethiopic-keyboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/engine.test.js tests/playground_data.test.js",
+    "test:browser": "node --test tests/playground.browser.js",
+    "build:playground": "node tools/build_playground_data.js"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

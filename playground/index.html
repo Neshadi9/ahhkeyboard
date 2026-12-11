@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahh Ethiopic Keyboard | Typing Playground</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --border: #d8dde6;
+      --text: #1c2430;
+      --muted: #5c6675;
+      --accent: #0f62fe;
+      --caps: #b45309;
+      --comp-bg: rgba(15, 98, 254, 0.12);
+      --warn: #b91c1c;
+      --ok: #15803d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11151c;
+        --panel: #19202a;
+        --border: #2b3646;
+        --text: #e6ecf5;
+        --muted: #98a6b8;
+        --accent: #4c8dff;
+        --caps: #f59e0b;
+        --comp-bg: rgba(76, 141, 255, 0.2);
+        --warn: #f87171;
+        --ok: #4ade80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+    }
+    header p { margin: 4px 0 0; color: var(--muted); }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .badge.caps {
+      border-color: var(--caps);
+      color: var(--caps);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      min-width: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    #editor {
+      min-height: 280px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: Ebrima, Nyala, "Abyssinica SIL", "Noto Sans Ethiopic", sans-serif;
+      font-size: 24px;
+      line-height: 1.65;
+      outline: none;
+      cursor: text;
+    }
+    #editor:focus {
+      border-color: var(--accent);
+    }
+    ::highlight(ethiopic-composition) {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      background-color: var(--comp-bg);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    button {
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: var(--accent);
+    }
+    .note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+    .demo h2 { margin: 0; font-size: 1.1rem; }
+    .demo > p { margin: 6px 0 12px; }
+    .demo-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .demo-options button[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--comp-bg);
+    }
+    .demo-result {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .demo-result p { margin: 8px 0 0; }
+    #demo-keys {
+      display: block;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+    #demo-output {
+      display: block;
+      margin-top: 8px;
+      font-family: "Abyssinica SIL", "Noto Sans Ethiopic", Ebrima, Nyala, sans-serif;
+      font-size: clamp(1.25rem, 3.5vw, 1.65rem);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 12px;
+      font-size: 0.9rem;
+    }
+    .kv dt { color: var(--muted); }
+    .kv dd {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      word-break: break-all;
+    }
+    #status-msg {
+      margin-top: 10px;
+      min-height: 1.3em;
+      font-size: 0.88rem;
+      color: var(--warn);
+    }
+    #golden-results {
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    .pass { color: var(--ok); font-weight: 600; }
+    .fail { color: var(--warn); font-weight: 600; }
+    .fail-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Ahh Ethiopic Keyboard</h1>
+        <p>One layout for writing in the Ethiopic script.</p>
+      </div>
+      <div class="header-meta">
+        <span id="layer-badge" class="badge">Core</span>
+        <a href="../spec/amharic_v1.md">Read Keymap Spec</a>
+      </div>
+    </header>
+
+    <section class="card demo" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">One layout, multiple languages</h2>
+      <p>Each example runs through the typing engine. Try the same keys in the editor below.</p>
+      <div class="demo-options" id="demo-options" role="group" aria-label="Choose a typing example"></div>
+      <div class="demo-result">
+        <code id="demo-keys" aria-label="Keystrokes"></code>
+        <output id="demo-output" aria-label="Ethiopic output"></output>
+        <p id="demo-detail"></p>
+        <a id="demo-source" class="note" hidden>Orthography reference</a>
+      </div>
+      <p class="note">Start with Caps Lock off. [Caps] toggles the Extended layer, [Enter] starts a new line, and capital letters use Shift.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <div id="editor" contenteditable="true" role="textbox" aria-multiline="true" tabindex="0" spellcheck="false" aria-label="Ethiopic typing playground"></div>
+        <div class="toolbar">
+          <button id="btn-copy" type="button">Copy</button>
+          <button id="btn-clear" type="button">Clear</button>
+          <button id="btn-golden" type="button">Run engine tests</button>
+        </div>
+        <p class="note">
+          Assumes a US QWERTY physical layout. Click inside the box and type; toggle <code>Caps Lock</code> for the Extended / Labialized layer, use <code>'</code> to break syllables (<code>b'al</code> &rarr; ብአል), and prefix numbers with <code>`</code> (<code>`2018</code> &rarr; ፳፻፲፰).
+        </p>
+      </div>
+
+      <aside class="card">
+        <h2 style="margin: 0 0 10px; font-size: 1rem;">Composition State</h2>
+        <dl class="kv">
+          <dt>Layer</dt>
+          <dd id="state-layer">Core</dd>
+          <dt>Kind</dt>
+          <dd id="state-kind">none</dd>
+          <dt>Raw buffer</dt>
+          <dd id="state-raw">(empty)</dd>
+          <dt>Preview</dt>
+          <dd id="state-comp">(empty)</dd>
+        </dl>
+        <div id="status-msg" role="status"></div>
+        <div id="golden-results"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../engine-js/ethiopic_engine.js"></script>
+  <script src="amharic_v1.data.js"></script>
+  <script src="playground.js"></script>
+</body>
+</html>

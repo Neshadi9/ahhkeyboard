@@ -1,0 +1,726 @@
+{
+  "meta": {
+    "version": "1.0",
+    "language": "am-ET",
+    "script": "Ethiopic",
+    "future_profiles": ["ti-ET"]
+  },
+  "vowels": {
+    "consonant_orders": {
+      "1st": { "name": "Ge'ez", "trigger": "e" },
+      "2nd": { "name": "Ka'ib", "trigger": "u" },
+      "3rd": { "name": "Salis", "trigger": "i" },
+      "4th": { "name": "Rabi", "trigger": "a" },
+      "5th": { "name": "Hamis", "trigger": "ie"},
+      "6th": { "name": "Sadis", "trigger": "" },
+      "7th": { "name": "Sabi", "trigger": "o" },
+      "hybrid": { "name": "Labiovelar (-ua)", "trigger": "ua" }
+    },
+    "standalone_alf": [
+      { "trigger": "a", "char": "አ", "unicode": "U+12A0", "order": "1st" },
+      { "trigger": "u", "char": "ኡ", "unicode": "U+12A1", "order": "2nd" },
+      { "trigger": "i", "char": "ኢ", "unicode": "U+12A2", "order": "3rd" },
+      { "trigger": "aa", "char": "ኣ", "unicode": "U+12A3", "order": "4th" },
+      { "trigger": "ie", "char": "ኤ", "unicode": "U+12A4", "order": "5th" },
+      { "trigger": "e", "char": "እ", "unicode": "U+12A5", "order": "6th" },
+      { "trigger": "o", "char": "ኦ", "unicode": "U+12A6", "order": "7th" },
+      { "trigger": "ea", "char": "ኧ", "unicode": "U+12A7", "order": "hybrid"}
+    ],
+    "standalone_ayn": [
+      { "trigger": "A", "char": "ዐ", "unicode": "U+12D0", "order": "1st" },
+      { "trigger": "U", "char": "ዑ", "unicode": "U+12D1", "order": "2nd" },
+      { "trigger": "I", "char": "ዒ", "unicode": "U+12D2", "order": "3rd" },
+      { "trigger": "Aa", "char": "ዓ", "unicode": "U+12D3", "order": "4th" },
+      { "trigger": "Ie", "alt_triggers": ["IE"], "char": "ዔ", "unicode": "U+12D4", "order": "5th" },
+      { "trigger": "E", "char": "ዕ", "unicode": "U+12D5", "order": "6th" },
+      { "trigger": "O", "char": "ዖ", "unicode": "U+12D6", "order": "7th" }
+    ]
+  },
+  "core_consonants": [
+    {
+      "key": "h",
+      "base_unicode": "U+1200",
+      "category": "Homophone-H",
+      "forms": ["ሀ", "ሁ", "ሂ", "ሃ", "ሄ", "ህ", "ሆ"],
+      "hybrid": "ኋ",
+      "hybrid_unicode": "U+128B",
+      "notes": "Primary h; hybrid -ua aliases U+128B (ኋ)."
+    },
+    {
+      "key": "l",
+      "base_unicode": "U+1208",
+      "category": "Standard",
+      "forms": ["ለ", "ሉ", "ሊ", "ላ", "ሌ", "ል", "ሎ"],
+      "hybrid": "ሏ",
+      "hybrid_unicode": "U+120F",
+      "notes": ""
+    },
+    {
+      "key": "H",
+      "base_unicode": "U+1210",
+      "category": "Homophone-H",
+      "forms": ["ሐ", "ሑ", "ሒ", "ሓ", "ሔ", "ሕ", "ሖ"],
+      "hybrid": "ሗ",
+      "hybrid_unicode": "U+1217",
+      "notes": "Hameru-ha (Shift+h); replaces hh."
+    },
+    {
+      "key": "m",
+      "base_unicode": "U+1218",
+      "category": "Standard",
+      "forms": ["መ", "ሙ", "ሚ", "ማ", "ሜ", "ም", "ሞ"],
+      "hybrid": "ሟ",
+      "hybrid_unicode": "U+121F",
+      "notes": ""
+    },
+    {
+      "key": "r",
+      "base_unicode": "U+1228",
+      "category": "Standard",
+      "forms": ["ረ", "ሩ", "ሪ", "ራ", "ሬ", "ር", "ሮ"],
+      "hybrid": "ሯ",
+      "hybrid_unicode": "U+122F",
+      "notes": ""
+    },
+    {
+      "key": "s",
+      "base_unicode": "U+1230",
+      "category": "Homophone-S",
+      "forms": ["ሰ", "ሱ", "ሲ", "ሳ", "ሴ", "ስ", "ሶ"],
+      "hybrid": "ሷ",
+      "hybrid_unicode": "U+1237",
+      "notes": "Esat-sa."
+    },
+    {
+      "key": "S",
+      "base_unicode": "U+1238",
+      "category": "Palatal",
+      "forms": ["ሸ", "ሹ", "ሺ", "ሻ", "ሼ", "ሽ", "ሾ"],
+      "hybrid": "ሿ",
+      "hybrid_unicode": "U+123F",
+      "notes": "Single-key Shift palatal (no sh digraph)."
+    },
+    {
+      "key": "q",
+      "base_unicode": "U+1240",
+      "category": "Ejective",
+      "forms": ["ቀ", "ቁ", "ቂ", "ቃ", "ቄ", "ቅ", "ቆ"],
+      "hybrid": "ቋ",
+      "hybrid_unicode": "U+124B",
+      "notes": "5-order labialized on Caps Lock + Q."
+    },
+    {
+      "key": "b",
+      "base_unicode": "U+1260",
+      "category": "Standard",
+      "forms": ["በ", "ቡ", "ቢ", "ባ", "ቤ", "ብ", "ቦ"],
+      "hybrid": "ቧ",
+      "hybrid_unicode": "U+1267",
+      "notes": ""
+    },
+    {
+      "key": "v",
+      "base_unicode": "U+1268",
+      "category": "Standard",
+      "forms": ["ቨ", "ቩ", "ቪ", "ቫ", "ቬ", "ቭ", "ቮ"],
+      "hybrid": "ቯ",
+      "hybrid_unicode": "U+126F",
+      "notes": "Modern Amharic."
+    },
+    {
+      "key": "t",
+      "base_unicode": "U+1270",
+      "category": "Standard",
+      "forms": ["ተ", "ቱ", "ቲ", "ታ", "ቴ", "ት", "ቶ"],
+      "hybrid": "ቷ",
+      "hybrid_unicode": "U+1277",
+      "notes": "Hard punctuation commit prevents ት+. -> ጥ."
+    },
+    {
+      "key": "c",
+      "base_unicode": "U+1278",
+      "category": "Palatal",
+      "forms": ["ቸ", "ቹ", "ቺ", "ቻ", "ቼ", "ች", "ቾ"],
+      "hybrid": "ቿ",
+      "hybrid_unicode": "U+127F",
+      "notes": "Single-key palatal."
+    },
+    {
+      "key": "n",
+      "base_unicode": "U+1290",
+      "category": "Standard",
+      "forms": ["ነ", "ኑ", "ኒ", "ና", "ኔ", "ን", "ኖ"],
+      "hybrid": "ኗ",
+      "hybrid_unicode": "U+1297",
+      "notes": ""
+    },
+    {
+      "key": "N",
+      "base_unicode": "U+1298",
+      "category": "Palatal",
+      "forms": ["ኘ", "ኙ", "ኚ", "ኛ", "ኜ", "ኝ", "ኞ"],
+      "hybrid": "ኟ",
+      "hybrid_unicode": "U+129F",
+      "notes": "Single-key Shift palatal."
+    },
+    {
+      "key": "k",
+      "base_unicode": "U+12A8",
+      "category": "Standard",
+      "forms": ["ከ", "ኩ", "ኪ", "ካ", "ኬ", "ክ", "ኮ"],
+      "hybrid": "ኳ",
+      "hybrid_unicode": "U+12B3",
+      "notes": "5-order labialized on Caps Lock + k."
+    },
+    {
+      "key": "K",
+      "base_unicode": "U+12B8",
+      "category": "Homophone-H",
+      "forms": ["ኸ", "ኹ", "ኺ", "ኻ", "ኼ", "ኽ", "ኾ"],
+      "hybrid": "ዃ",
+      "hybrid_unicode": "U+12C3",
+      "notes": "5-order labialized on Caps Lock + kw."
+    },
+    {
+      "key": "w",
+      "base_unicode": "U+12C8",
+      "category": "Standard",
+      "forms": ["ወ", "ዉ", "ዊ", "ዋ", "ዌ", "ው", "ዎ"],
+      "hybrid": null,
+      "hybrid_unicode": null,
+      "notes": ""
+    },
+    {
+      "key": "z",
+      "base_unicode": "U+12D8",
+      "category": "Standard",
+      "forms": ["ዘ", "ዙ", "ዚ", "ዛ", "ዜ", "ዝ", "ዞ"],
+      "hybrid": "ዟ",
+      "hybrid_unicode": "U+12DF",
+      "notes": ""
+    },
+    {
+      "key": "Z",
+      "base_unicode": "U+12E0",
+      "category": "Palatal",
+      "forms": ["ዠ", "ዡ", "ዢ", "ዣ", "ዤ", "ዥ", "ዦ"],
+      "hybrid": "ዧ",
+      "hybrid_unicode": "U+12E7",
+      "notes": "Single-key Shift palatal."
+    },
+    {
+      "key": "y",
+      "base_unicode": "U+12E8",
+      "category": "Standard",
+      "forms": ["የ", "ዩ", "ዪ", "ያ", "ዬ", "ይ", "ዮ"],
+      "hybrid": null,
+      "hybrid_unicode": null,
+      "notes": ""
+    },
+    {
+      "key": "d",
+      "base_unicode": "U+12F0",
+      "category": "Standard",
+      "forms": ["ደ", "ዱ", "ዲ", "ዳ", "ዴ", "ድ", "ዶ"],
+      "hybrid": "ዷ",
+      "hybrid_unicode": "U+12F7",
+      "notes": ""
+    },
+    {
+      "key": "j",
+      "base_unicode": "U+1300",
+      "category": "Standard",
+      "forms": ["ጀ", "ጁ", "ጂ", "ጃ", "ጄ", "ጅ", "ጆ"],
+      "hybrid": "ጇ",
+      "hybrid_unicode": "U+1307",
+      "notes": ""
+    },
+    {
+      "key": "g",
+      "base_unicode": "U+1308",
+      "category": "Standard",
+      "forms": ["ገ", "ጉ", "ጊ", "ጋ", "ጌ", "ግ", "ጎ"],
+      "hybrid": "ጓ",
+      "hybrid_unicode": "U+1313",
+      "notes": "5-order labialized on Caps Lock + g."
+    },
+    {
+      "key": "T",
+      "base_unicode": "U+1320",
+      "category": "Ejective",
+      "forms": ["ጠ", "ጡ", "ጢ", "ጣ", "ጤ", "ጥ", "ጦ"],
+      "hybrid": "ጧ",
+      "hybrid_unicode": "U+1327",
+      "notes": "Shift only; never '.'."
+    },
+    {
+      "key": "C",
+      "base_unicode": "U+1328",
+      "category": "Ejective",
+      "forms": ["ጨ", "ጩ", "ጪ", "ጫ", "ጬ", "ጭ", "ጮ"],
+      "hybrid": "ጯ",
+      "hybrid_unicode": "U+132F",
+      "notes": ""
+    },
+    {
+      "key": "P",
+      "base_unicode": "U+1330",
+      "category": "Ejective",
+      "forms": ["ጰ", "ጱ", "ጲ", "ጳ", "ጴ", "ጵ", "ጶ"],
+      "hybrid": "ጷ",
+      "hybrid_unicode": "U+1337",
+      "notes": ""
+    },
+    {
+      "key": "x",
+      "base_unicode": "U+1338",
+      "category": "Ejective / Homophone-TS",
+      "forms": ["ጸ", "ጹ", "ጺ", "ጻ", "ጼ", "ጽ", "ጾ"],
+      "hybrid": "ጿ",
+      "hybrid_unicode": "U+133F",
+      "notes": "Tselot-tsa; moved from 'ts' to eliminate t+s verb collisions."
+    },
+    {
+      "key": "X",
+      "base_unicode": "U+1340",
+      "category": "Ejective / Homophone-TS",
+      "forms": ["ፀ", "ፁ", "ፂ", "ፃ", "ፄ", "ፅ", "ፆ"],
+      "hybrid": null,
+      "hybrid_unicode": null,
+      "notes": "Tsehay-tsa; moved from 'tss' to Shift+x."
+    },
+    {
+      "key": "f",
+      "base_unicode": "U+1348",
+      "category": "Standard",
+      "forms": ["ፈ", "ፉ", "ፊ", "ፋ", "ፌ", "ፍ", "ፎ"],
+      "hybrid": "ፏ",
+      "hybrid_unicode": "U+134F",
+      "notes": ""
+    },
+    {
+      "key": "p",
+      "base_unicode": "U+1350",
+      "category": "Standard",
+      "forms": ["ፐ", "ፑ", "ፒ", "ፓ", "ፔ", "ፕ", "ፖ"],
+      "hybrid": "ፗ",
+      "hybrid_unicode": "U+1357",
+      "notes": ""
+    }
+  ],
+  "capslock_layer": {
+    "seven_order_series": [
+      {
+        "key": "s",
+        "base_unicode": "U+1220",
+        "languages": ["Amharic", "Ge'ez"],
+        "forms": ["ሠ", "ሡ", "ሢ", "ሣ", "ሤ", "ሥ", "ሦ"],
+        "hybrid": "ሧ",
+        "hybrid_unicode": "U+1227",
+        "notes": "Negus-sa moved from Core 'ss' to Caps Lock + s."
+      },
+      {
+        "key": "h",
+        "base_unicode": "U+1280",
+        "languages": ["Amharic", "Ge'ez", "Tigrinya"],
+        "forms": ["ኀ", "ኁ", "ኂ", "ኃ", "ኄ", "ኅ", "ኆ"],
+        "hybrid": "ኋ",
+        "hybrid_unicode": "U+128B",
+        "notes": "Bizuhan-ha moved from Core 'hhh' to Caps Lock + h. 5-order labialized is Caps Lock + hw."
+      },
+      {
+        "key": "q",
+        "base_unicode": "U+1250",
+        "languages": ["Tigrinya", "Bilin", "Tigre"],
+        "forms": ["ቐ", "ቑ", "ቒ", "ቓ", "ቔ", "ቕ", "ቖ"],
+        "hybrid": null,
+        "hybrid_unicode": null,
+        "notes": "Pharyngealized/uvular q (Qha). 5-order labialized is Caps Lock + qw."
+      },
+      {
+        "key": "d",
+        "base_unicode": "U+12F8",
+        "languages": ["Bilin", "Oromo-Ethiopic"],
+        "forms": ["ዸ", "ዹ", "ዺ", "ዻ", "ዼ", "ዽ", "ዾ"],
+        "hybrid": "ዿ",
+        "hybrid_unicode": "U+12FF",
+        "notes": "Retroflex d (Dda)."
+      },
+      {
+        "key": "gn",
+        "base_unicode": "U+1318",
+        "languages": ["Bilin", "Awngi"],
+        "forms": ["ጘ", "ጙ", "ጚ", "ጛ", "ጜ", "ጝ", "ጞ"],
+        "hybrid": "ጟ",
+        "hybrid_unicode": "U+131F",
+        "notes": "Velar nasal ng (Gga)."
+      }
+    ],
+    "five_order_labialized": [
+      {
+        "key": "Q",
+        "languages": ["Amharic", "Tigrinya", "Ge'ez", "Gurage", "Bilin"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ቈ", "ቊ", "ቋ", "ቌ", "ቍ"],
+        "unicodes": ["U+1248", "U+124A", "U+124B", "U+124C", "U+124D"],
+        "notes": "Direct trigger + vowel (no optional 'w')."
+      },
+      {
+        "key": "qw",
+        "languages": ["Tigrinya", "Bilin", "Tigre"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ቘ", "ቚ", "ቛ", "ቜ", "ቝ"],
+        "unicodes": ["U+1258", "U+125A", "U+125B", "U+125C", "U+125D"],
+        "notes": "Labialized uvular fricative; extends Caps Lock + q."
+      },
+      {
+        "key": "hw",
+        "languages": ["Amharic", "Ge'ez", "Tigrinya"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ኈ", "ኊ", "ኋ", "ኌ", "ኍ"],
+        "unicodes": ["U+1288", "U+128A", "U+128B", "U+128C", "U+128D"],
+        "notes": "Extends Caps Lock + h; replaces bare h so ኀ-ኆ and ኈ-ኍ stay conflict-free."
+      },
+      {
+        "key": "k",
+        "languages": ["Amharic", "Tigrinya", "Ge'ez", "Gurage", "Bilin"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ኰ", "ኲ", "ኳ", "ኴ", "ኵ"],
+        "unicodes": ["U+12B0", "U+12B2", "U+12B3", "U+12B4", "U+12B5"],
+        "notes": "Direct trigger + vowel (no optional 'w')."
+      },
+      {
+        "key": "kw",
+        "languages": ["Tigrinya", "Bilin", "Amharic"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ዀ", "ዂ", "ዃ", "ዄ", "ዅ"],
+        "unicodes": ["U+12C0", "U+12C2", "U+12C3", "U+12C4", "U+12C5"],
+        "notes": "Extends Caps Lock + k cleanly because 'k' has no optional 'w'."
+      },
+      {
+        "key": "g",
+        "languages": ["Amharic", "Tigrinya", "Ge'ez", "Gurage", "Bilin"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ጐ", "ጒ", "ጓ", "ጔ", "ጕ"],
+        "unicodes": ["U+1310", "U+1312", "U+1313", "U+1314", "U+1315"],
+        "notes": "Direct trigger + vowel (no optional 'w')."
+      },
+      {
+        "key": "m",
+        "languages": ["Sebat Bet Gurage"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ᎀ", "ᎁ", "ሟ", "ᎂ", "ᎃ"],
+        "unicodes": ["U+1380", "U+1381", "U+121F", "U+1382", "U+1383"],
+        "notes": "4th order ሟ is in Core Ethiopic; ᎀ-ᎃ are Ethiopic Supplement."
+      },
+      {
+        "key": "b",
+        "languages": ["Sebat Bet Gurage"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ᎄ", "ᎅ", "ቧ", "ᎆ", "ᎇ"],
+        "unicodes": ["U+1384", "U+1385", "U+1267", "U+1386", "U+1387"],
+        "notes": "4th order ቧ is in Core Ethiopic; ᎄ-ᎇ are Ethiopic Supplement."
+      },
+      {
+        "key": "f",
+        "languages": ["Sebat Bet Gurage"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ᎈ", "ᎉ", "ፏ", "ᎊ", "ᎋ"],
+        "unicodes": ["U+1388", "U+1389", "U+134F", "U+138A", "U+138B"],
+        "notes": "4th order ፏ is in Core Ethiopic; ᎈ-ᎋ are Ethiopic Supplement."
+      },
+      {
+        "key": "p",
+        "languages": ["Sebat Bet Gurage"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ᎌ", "ᎍ", "ፗ", "ᎎ", "ᎏ"],
+        "unicodes": ["U+138C", "U+138D", "U+1357", "U+138E", "U+138F"],
+        "notes": "4th order ፗ is in Core Ethiopic; ᎌ-ᎏ are Ethiopic Supplement."
+      },
+      {
+        "key": "gw",
+        "languages": ["Bilin", "Awngi"],
+        "orders": ["1st (e)", "3rd (i)", "4th (a)", "5th (ie)", "6th (bare / u)"],
+        "forms": ["ⶓ", "ⶔ", "ጟ", "ⶕ", "ⶖ"],
+        "unicodes": ["U+2D93", "U+2D94", "U+131F", "U+2D95", "U+2D96"],
+        "notes": "Velar nasal labialized series; requires Ebrima/Abyssinica SIL/Noto Sans Ethiopic for U+2D93-U+2D96."
+      }
+    ],
+    "rare_ya_forms": [
+      { "trigger": "ria", "char": "ፘ", "unicode": "U+1358", "reading": "rya", "languages": ["Amharic", "Ge'ez (archaic)"] },
+      { "trigger": "mia", "char": "ፙ", "unicode": "U+1359", "reading": "mya", "languages": ["Amharic", "Ge'ez (archaic)"] },
+      { "trigger": "fia", "char": "ፚ", "unicode": "U+135A", "reading": "fya", "languages": ["Amharic", "Ge'ez (archaic)"] }
+    ]
+  },
+  "punctuation": [
+    {
+      "char": "፠",
+      "unicode": "U+1360",
+      "name": "Section Mark",
+      "trigger": "\\",
+      "upgrades": [{ "sequence": "\\\\", "char": "\\", "unicode": "U+005C" }],
+      "digit_context": null,
+      "notes": "Hard-commits active fidel; double-tap emits literal \\."
+    },
+    {
+      "char": "፡",
+      "unicode": "U+1361",
+      "name": "Wordspace",
+      "trigger": ":",
+      "upgrades": [
+        { "sequence": ":-", "char": "፦", "unicode": "U+1366" },
+        { "sequence": "::", "char": ":", "unicode": "U+003A" }
+      ],
+      "digit_context": ":",
+      "notes": "Shift+; emits ፡ in soft-pending state; :- upgrades to ፦; :: reverts to literal :; stays : after digits."
+    },
+    {
+      "char": "።",
+      "unicode": "U+1362",
+      "name": "Full Stop (Arat Netib)",
+      "trigger": ".",
+      "upgrades": [
+        { "sequence": "..", "char": ".", "unicode": "U+002E" },
+        { "sequence": "...", "char": "…", "unicode": "U+2026" }
+      ],
+      "digit_context": ".",
+      "notes": "Single '.' emits ።; '..' reverts to '.' (ዓ.ም.); '...' emits ellipsis …; stays '.' after digits (3.14)."
+    },
+    {
+      "char": "፣",
+      "unicode": "U+1363",
+      "name": "Comma (Netela Serez)",
+      "trigger": ",",
+      "upgrades": [{ "sequence": ",,", "char": ",", "unicode": "U+002C" }],
+      "digit_context": ",",
+      "notes": "Single ',' emits ፣; ',,' reverts to literal ','; stays ',' after digits (1,000)."
+    },
+    {
+      "char": "፤",
+      "unicode": "U+1364",
+      "name": "Semicolon (Dirib Serez)",
+      "trigger": ";",
+      "upgrades": [
+        { "sequence": ";;", "char": "፥", "unicode": "U+1365" },
+        { "sequence": ";;;", "char": ";", "unicode": "U+003B" }
+      ],
+      "digit_context": null,
+      "notes": "Single ';' emits ፤; ';;' upgrades to Colon ፥; ';;;' reverts to literal ';'."
+    },
+    {
+      "char": "፥",
+      "unicode": "U+1365",
+      "name": "Colon",
+      "trigger": ";;",
+      "upgrades": [{ "sequence": ";;;", "char": ";", "unicode": "U+003B" }],
+      "digit_context": null,
+      "notes": "Produced by second ';' on pending ፤."
+    },
+    {
+      "char": "፦",
+      "unicode": "U+1366",
+      "name": "Preface Colon",
+      "trigger": ":-",
+      "upgrades": [],
+      "digit_context": null,
+      "notes": "Produced by '-' on pending ፡."
+    },
+    {
+      "char": "፧",
+      "unicode": "U+1367",
+      "name": "Question Mark (Legacy)",
+      "trigger": "???",
+      "upgrades": [],
+      "digit_context": null,
+      "notes": "Single '?' emits standard '?'; '??' emits '??'; '???' upgrades to ፧."
+    },
+    {
+      "char": "፨",
+      "unicode": "U+1368",
+      "name": "Paragraph Separator",
+      "trigger": "|",
+      "upgrades": [{ "sequence": "||", "char": "|", "unicode": "U+007C" }],
+      "digit_context": null,
+      "notes": "Shift+\\ emits ፨; '||' reverts to literal '|'."
+    },
+    {
+      "char": "-",
+      "unicode": "U+002D",
+      "name": "Hyphen (ንዑስ ሠረዝ)",
+      "trigger": "-",
+      "upgrades": [],
+      "digit_context": null,
+      "notes": "Hard-commits active fidel; joins compound words (ቃለ-ጉባዔ)."
+    },
+    {
+      "char": "—",
+      "unicode": "U+2014",
+      "name": "Em Dash (ዐቢይ ሠረዝ)",
+      "trigger": "_",
+      "upgrades": [{ "sequence": "__", "char": "_", "unicode": "U+005F" }],
+      "digit_context": null,
+      "notes": "Shift+- emits —; '__' reverts to literal '_'."
+    },
+    {
+      "char": "‹",
+      "unicode": "U+2039",
+      "name": "Single Left Quote",
+      "trigger": "<",
+      "upgrades": [
+        { "sequence": "<<", "char": "«", "unicode": "U+00AB" },
+        { "sequence": "<<<", "char": "<", "unicode": "U+003C" }
+      ],
+      "digit_context": null,
+      "notes": "'<' emits ‹; '<<' upgrades to «; '<<<' reverts to literal '<'."
+    },
+    {
+      "char": "›",
+      "unicode": "U+203A",
+      "name": "Single Right Quote",
+      "trigger": ">",
+      "upgrades": [
+        { "sequence": ">>", "char": "»", "unicode": "U+00BB" },
+        { "sequence": ">>>", "char": ">", "unicode": "U+003E" }
+      ],
+      "digit_context": null,
+      "notes": "'>' emits ›; '>>' upgrades to »; '>>>' reverts to literal '>'."
+    },
+    {
+      "char": "«",
+      "unicode": "U+00AB",
+      "name": "Double Left Guillemet",
+      "trigger": "<<",
+      "upgrades": [{ "sequence": "<<<", "char": "<", "unicode": "U+003C" }],
+      "digit_context": null,
+      "notes": "Produced by second '<' on pending ‹."
+    },
+    {
+      "char": "»",
+      "unicode": "U+00BB",
+      "name": "Double Right Guillemet",
+      "trigger": ">>",
+      "upgrades": [{ "sequence": ">>>", "char": ">", "unicode": "U+003E" }],
+      "digit_context": null,
+      "notes": "Produced by second '>' on pending ›; use '>' + '>>' for nested ›»."
+    },
+    {
+      "char": "/",
+      "unicode": "U+002F",
+      "name": "Slash (ሕዝባር)",
+      "trigger": "/",
+      "upgrades": [],
+      "digit_context": null,
+      "notes": "Hard-commits active fidel; emits literal '/' (ዓ/ም, ወ/ሮ)."
+    }
+  ],
+  "punctuation_sequences": {
+    "\\": "፠",
+    "\\\\": "\\",
+    ":": "፡",
+    ":-": "፦",
+    "::": ":",
+    ".": "።",
+    "..": ".",
+    "...": "…",
+    ",": "፣",
+    ",,": ",",
+    ";": "፤",
+    ";;": "፥",
+    ";;;": ";",
+    "?": "?",
+    "??": "??",
+    "???": "፧",
+    "|": "፨",
+    "||": "|",
+    "-": "-",
+    "_": "—",
+    "__": "_",
+    "<": "‹",
+    "<<": "«",
+    "<<<": "<",
+    ">": "›",
+    ">>": "»",
+    ">>>": ">",
+    "/": "/"
+  },
+  "numerals": {
+    "prefix": "`",
+    "escape": "``",
+    "mode": "positional_live_composition",
+    "max_raw_digits": 32,
+    "length_limit_message": "Ethiopic numeral limit: 32 digits",
+    "leading_zeros": "ignored_for_display",
+    "all_zero_display": "0",
+    "empty_buffer_display": "`",
+    "empty_buffer_boundary": "commit_literal_backtick",
+    "apostrophe": "silent_commit",
+    "backtick_after_digits": "commit_and_start_new_composition",
+    "backspace": "delete_last_displayed_character_and_commit_remainder",
+    "algorithm": "myriad_recursive: N<10000 -> chunk(N); else q=N div 10000, r=N mod 10000 -> (q==1 ? '' : toEth(q)) + '፼' + chunk(r). chunk(c): h=c div 100, l=c mod 100 -> (h>0 ? (h==1 ? '' : pair(h)) + '፻' : '') + pair(l). pair(v): tens glyph + ones glyph, zeros omitted.",
+    "notes": "Backtick starts a live Ethiopic numeral composition buffer; typing digits converts multi-digit integers dynamically (e.g. `2018 -> ፳፻፲፰, `100 -> ፻, `10000 -> ፼). Pressing `` emits literal `.",
+    "glyphs": [
+      { "value": 1, "char": "፩", "unicode": "U+1369" },
+      { "value": 2, "char": "፪", "unicode": "U+136A" },
+      { "value": 3, "char": "፫", "unicode": "U+136B" },
+      { "value": 4, "char": "፬", "unicode": "U+136C" },
+      { "value": 5, "char": "፭", "unicode": "U+136D" },
+      { "value": 6, "char": "፮", "unicode": "U+136E" },
+      { "value": 7, "char": "፯", "unicode": "U+136F" },
+      { "value": 8, "char": "፰", "unicode": "U+1370" },
+      { "value": 9, "char": "፱", "unicode": "U+1371" },
+      { "value": 10, "char": "፲", "unicode": "U+1372" },
+      { "value": 20, "char": "፳", "unicode": "U+1373" },
+      { "value": 30, "char": "፴", "unicode": "U+1374" },
+      { "value": 40, "char": "፵", "unicode": "U+1375" },
+      { "value": 50, "char": "፶", "unicode": "U+1376" },
+      { "value": 60, "char": "፷", "unicode": "U+1377" },
+      { "value": 70, "char": "፸", "unicode": "U+1378" },
+      { "value": 80, "char": "፹", "unicode": "U+1379" },
+      { "value": 90, "char": "፺", "unicode": "U+137A" },
+      { "value": 100, "char": "፻", "unicode": "U+137B" },
+      { "value": 10000, "char": "፼", "unicode": "U+137C" }
+    ]
+  },
+  "engine_rules": {
+    "syllable_breaker": "'",
+    "syllable_breaker_escape": "''",
+    "unrolling_backspace": false,
+    "backspace": "delete_last_displayed_character_and_commit_remainder",
+    "capslock_shift_independent": true,
+    "hard_punctuation_commit": true,
+    "punctuation_digit_context": {
+      "applies_to": [".", ",", ":"],
+      "requires_capslock_off": true,
+      "captured_at": "sequence_start",
+      "scope": "initial_output_only",
+      "notes": "After a Latin digit with Caps Lock OFF, only the first output of '.', ',' or ':' is literal. Later keys follow the main table: 3.. -> 3., 3... -> 3…, 1,, -> 1,, 10:: -> 10:, 10:- -> 10፦. Backspace deletes one displayed character: 3… -> 3."
+    },
+    "composition": {
+      "retain": ["raw_keys", "layer", "display"],
+      "precedence": [
+        "Resolve explicit sequences in the selected layer first; Caps series override the matching Core series and unmapped keys inherit Core.",
+        "Append a key when the result is a mapped sequence or a prefix of one.",
+        "Otherwise commit the active output and reprocess the same key as fresh input; unmapped fresh keys pass through.",
+        "Uppercase vowels commit an active consonant and start the Ayn series; I+E -> ዔ takes precedence.",
+        "Backspace deletes the last displayed character, commits any remainder, and clears raw composition history. Selection deletion is handled by the host editor.",
+        "Apostrophe commits silently; boundaries commit before their normal action."
+      ],
+      "boundaries": ["space", "enter", "cursor_movement", "focus_change", "language_switch", "caps_toggle"]
+    },
+    "caps_layer": {
+      "override_unit": "series",
+      "fallback": "core",
+      "toggle_commits_active_composition": true,
+      "indicator_labels": { "off": "Core", "on": "Caps / Extended" },
+      "five_order_u_suffix": "6th"
+    },
+    "punctuation_lifecycle": {
+      "hard_commit_before_start": true,
+      "editable_until_commit": true,
+      "non_extending_key": "commit_and_reprocess",
+      "backspace": "delete_last_displayed_character_and_commit_remainder",
+      "apostrophe": "silent_commit",
+      "upgrades_apply_to": "active_composition_only"
+    }
+  }
+}
